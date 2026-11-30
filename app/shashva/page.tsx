@@ -11,7 +11,7 @@ import { products, productCategories } from "@/content/products";
 export const metadata: Metadata = {
   title: "Shashva – Food Exports",
   description:
-    "Shashva is dedicated to sourcing premium-quality food products from India and supplying them to global markets, with a special focus on authentic taste and uncompromised quality. Farm-direct coconut products, millets, fresh produce, pickles and chutneys.",
+    "Shashva is dedicated to sourcing premium-quality food products from India and supplying them to global markets, with a special focus on authentic taste and uncompromised quality. Farm-direct coconut products, millets, fresh produce, pickles and moringa powder.",
 };
 
 const pillars = ["Farm-direct sourcing", "Hygienic processing", "Bulk & retail packing", "Export documentation"];
@@ -210,7 +210,7 @@ export default function Shashva() {
           theme="sh"
           eyebrow="Our product range"
           title={`${products.length} export products across 4 categories`}
-          text="Coconut products, millets, fresh produce, pickles and chutneys — each with full export specifications."
+          text="Coconut products, millets, fresh produce, pickles and moringa powder — each with full export specifications."
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {categoryPreviews.map((c, i) => (

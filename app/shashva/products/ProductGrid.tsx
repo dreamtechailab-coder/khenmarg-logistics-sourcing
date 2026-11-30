@@ -1,7 +1,8 @@
 "use client";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowRight, MapPin, MessageCircle, X } from "lucide-react";
+import { createPortal } from "react-dom";
+import { ArrowRight, MapPin, MessageCircle, X, ZoomIn } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
 import ProductMedia from "@/components/ProductMedia";
 import ProductDetailBody, { originOf, whatsappLink } from "@/components/ProductDetail";
@@ -102,7 +103,10 @@ function ProductModal({ p, shown, onClose }: { p: Product; shown: boolean; onClo
   const panel = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const origin = originOf(p);
-  const current = p.images[img];
+  const tabbed = p.images.length > 1 && p.images.every((im) => im.label);
+  // Full, uncropped gallery (padded main image, thumbnail strip, click-to-zoom lightbox).
+  const gallery = p.images.every((im) => im.fit);
+  const [zoom, setZoom] = useState(false);
 
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
@@ -165,19 +169,112 @@ function ProductModal({ p, shown, onClose }: { p: Product; shown: boolean; onClo
 
         {/* Left: image + export badges */}
         <div className="shrink-0 bg-sh-50 lg:flex lg:w-[42%] lg:flex-col lg:overflow-y-auto">
-          <div className="relative aspect-[16/10] w-full overflow-hidden bg-sh-100 lg:aspect-auto lg:min-h-[320px] lg:flex-1">
-            <Image
-              src={current.src}
-              alt={current.alt}
-              fill
-              sizes="(min-width: 1024px) 42vw, 100vw"
-              style={current.position ? { objectPosition: current.position } : undefined}
-              className="object-cover"
-              priority
-            />
+          {gallery ? (
+            <button
+              type="button"
+              onClick={() => setZoom(true)}
+              aria-label="Click to enlarge image"
+              className="group relative block aspect-[4/5] w-full shrink-0 cursor-zoom-in overflow-hidden bg-[#f7f5ef] lg:aspect-auto lg:min-h-[320px] lg:flex-1"
+            >
+              <div className={`absolute ${p.images[img].fit === "cover" ? "inset-0" : "inset-4"}`}>
+                <Image
+                  key={p.images[img].src}
+                  src={p.images[img].src}
+                  alt={p.images[img].alt}
+                  fill
+                  sizes="(min-width: 1024px) 42vw, 100vw"
+                  quality={100}
+                  className={`animate-[fadeIn_.3s_ease] motion-reduce:animate-none ${
+                    p.images[img].fit === "cover" ? "object-cover object-center contrast-[1.04] saturate-[1.06]" : "object-contain"
+                  }`}
+                  priority
+                />
+              </div>
+              <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-sh-900/75 px-3 py-1.5 text-[11px] font-semibold text-white opacity-90 transition group-hover:opacity-100">
+                <ZoomIn size={14} /> Click to zoom
+              </span>
+            </button>
+          ) : (
+          <div
+            {...(tabbed
+              ? {
+                  role: "button",
+                  tabIndex: 0,
+                  "aria-label": "Click to enlarge image",
+                  onClick: () => setZoom(true),
+                  onKeyDown: (e: React.KeyboardEvent) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setZoom(true);
+                    }
+                  },
+                }
+              : {})}
+            className={`group relative w-full overflow-hidden bg-sh-100 lg:aspect-auto lg:min-h-[320px] lg:flex-1 ${
+              tabbed ? "aspect-square cursor-zoom-in" : "aspect-[16/10]"
+            }`}
+          >
+            {p.images.map((im, i) => (
+              <Image
+                key={im.src}
+                src={im.src}
+                alt={im.alt}
+                fill
+                sizes="(min-width: 1024px) 42vw, 100vw"
+                quality={im.polish ? 100 : 90}
+                style={im.position ? { objectPosition: im.position } : undefined}
+                className={`object-cover object-center transition-opacity duration-300 motion-reduce:transition-none ${
+                  im.polish ? "contrast-[1.03] saturate-[1.04]" : ""
+                } ${i === img ? "opacity-100" : "opacity-0"}`}
+                priority={i === 0}
+                aria-hidden={i !== img}
+              />
+            ))}
+            {tabbed && (
+              <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-sh-900/75 px-3 py-1.5 text-[11px] font-semibold text-white opacity-90 transition group-hover:opacity-100">
+                <ZoomIn size={14} /> Click to zoom
+              </span>
+            )}
           </div>
+          )}
           <div className="space-y-4 p-5">
-            {p.images.length > 1 && (
+            {tabbed && (
+              <div className="flex gap-2" role="tablist" aria-label="Product photos">
+                {p.images.map((im, i) => (
+                  <button
+                    key={im.src}
+                    type="button"
+                    role="tab"
+                    aria-selected={i === img}
+                    onClick={() => setImg(i)}
+                    className={`cursor-pointer rounded-full border-2 px-4 py-1.5 text-xs font-semibold transition ${
+                      i === img ? "border-sh-600 bg-white text-sh-700" : "border-transparent bg-sh-100 text-sh-700/70 hover:text-sh-700"
+                    }`}
+                  >
+                    {im.label}
+                  </button>
+                ))}
+              </div>
+            )}
+            {gallery && p.images.length > 1 && (
+              <div className="flex justify-center gap-3" role="group" aria-label="Product photos">
+                {p.images.map((im, i) => (
+                  <button
+                    key={im.src}
+                    type="button"
+                    onClick={() => setImg(i)}
+                    aria-label={`Show photo ${i + 1}: ${im.alt}`}
+                    aria-current={i === img}
+                    className={`relative h-16 w-16 cursor-pointer overflow-hidden rounded-lg bg-[#f7f5ef] transition sm:h-[72px] sm:w-[72px] ${
+                      i === img ? "ring-2 ring-emerald-700" : "opacity-75 ring-1 ring-sh-100 hover:opacity-100"
+                    }`}
+                  >
+                    <Image src={im.src} alt="" fill sizes="72px" className={im.fit === "cover" ? "object-cover object-center contrast-[1.04] saturate-[1.06]" : "object-contain p-1"} />
+                  </button>
+                ))}
+              </div>
+            )}
+            {!gallery && !tabbed && p.images.length > 1 && (
               <div className="flex gap-2" aria-label="Product photos">
                 {p.images.map((im, i) => (
                   <button
@@ -234,6 +331,55 @@ function ProductModal({ p, shown, onClose }: { p: Product; shown: boolean; onClo
             </a>
           </div>
         </div>
+      </div>
+      {zoom &&
+        createPortal(
+          <Lightbox image={p.images[img]} onClose={() => setZoom(false)} />,
+          document.body
+        )}
+    </div>
+  );
+}
+
+function Lightbox({ image, onClose }: { image: Product["images"][number]; onClose: () => void }) {
+  const btn = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    btn.current?.focus();
+    // Capture on window so Esc closes only the lightbox, not the product modal behind it.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        onClose();
+      } else if (e.key === "Tab") {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [onClose]);
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={image.alt}
+      className="fixed inset-0 z-[120] flex items-center justify-center bg-black/90 p-4 sm:p-8"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <button
+        ref={btn}
+        type="button"
+        onClick={onClose}
+        aria-label="Close enlarged image"
+        className="absolute right-4 top-4 z-10 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white text-sh-900 shadow-lg hover:bg-sh-50"
+      >
+        <X size={22} />
+      </button>
+      <div className="relative h-full w-full max-w-5xl" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+        <Image src={image.src} alt={image.alt} fill sizes="100vw" quality={95} className="object-contain" priority />
       </div>
     </div>
   );

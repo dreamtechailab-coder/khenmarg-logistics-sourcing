@@ -2,9 +2,9 @@
 // /shashva pages, product modal, product detail pages, footer, sitemap and
 // enquiry form all read from this file.
 
-export type ProductCategory = "Coconut Products" | "Millets & Superfoods" | "Fresh Produce" | "Pickles & Chutneys";
+export type ProductCategory = "Coconut Products" | "Millets & Superfoods" | "Fresh Produce" | "Pickles & Chutneys" | "Green Superfood";
 
-export const productCategories = ["All", "Coconut Products", "Millets & Superfoods", "Fresh Produce", "Pickles & Chutneys"] as const;
+export const productCategories = ["All", "Coconut Products", "Millets & Superfoods", "Fresh Produce", "Pickles & Chutneys", "Green Superfood"] as const;
 export type ProductFilter = (typeof productCategories)[number];
 
 export type SpecLabel =
@@ -18,10 +18,16 @@ export type SpecLabel =
   | "Colour"
   | "Sourcing"
   | "Packing"
+  | "Pack Sizes"
   | "Container Load"
   | "Shelf Life"
   | "Oil"
   | "Storage"
+  | "Ingredients"
+  | "Key Benefits"
+  | "Nutrition (Per 5g Serving)"
+  | "Usage Instructions"
+  | "FSSAI Reg No"
   | "Origin";
 
 export type ProductSpec = { label: SpecLabel; value: string };
@@ -39,6 +45,12 @@ export type ProductImage = {
   alt: string;
   /** CSS object-position used when the photo is cropped, e.g. "50% 60%". */
   position?: string;
+  /** Optional tab label — when every image has one, the modal shows labelled pill tabs instead of thumbnails. */
+  label?: string;
+  /** Modal gallery mode with click-to-zoom: "contain" shows the whole image padded; "cover" fills the frame edge to edge. */
+  fit?: "contain" | "cover";
+  /** Subtle contrast/saturation lift and max quality for the modal image. */
+  polish?: boolean;
 };
 
 export type Product = {
@@ -79,15 +91,29 @@ export const shashvaProducts: Product[] = [
     summary: "Premium white desiccated coconut from fresh mature coconuts — sweet, aromatic, hygienically processed and graded.",
     description:
       "Premium quality Desiccated Coconut made from fresh mature coconuts. White in colour, sweet in taste, and rich in natural coconut aroma. Hygienically processed, dried, and graded. No added preservatives or artificial colour.",
-    highlights: ["No Preservatives", "12 Months Shelf Life", "Origin: India"],
-    images: [{ src: `${IMG}/desiccated-coconut.jpg`, alt: "Desiccated coconut in a glass bowl with a wooden spoon" }],
+    highlights: ["No Preservatives", "6 Months Shelf Life", "Origin: India"],
+    images: [
+      {
+        src: "/images/shashva-desiccated-coconut-pack.jpg",
+        alt: "Shashva Desiccated Coconut pouch on a wooden stand",
+        position: "50% 55%",
+        label: "Brand Packaging",
+      },
+      {
+        src: "/images/desiccated-coconut-raw.jpg",
+        alt: "Snow-white desiccated coconut with a wooden scoop",
+        position: "50% 45%",
+        label: "Raw Product",
+        polish: true,
+      },
+    ],
     specs: [
       { label: "Type", value: "High Fat / Low Fat" },
       { label: "Fat Content", value: "60–65% (High Fat), <45% (Low Fat)" },
       { label: "Moisture", value: "Max 3%" },
       { label: "Grades", value: "Fine / Medium / Flakes / Chips" },
       { label: "Colour", value: "Natural White" },
-      { label: "Shelf Life", value: "12 Months" },
+      { label: "Shelf Life", value: "6 Months" },
       { label: "Packing", value: "25 Kg PP Bag with inner liner" },
       { label: "Origin", value: "India" },
     ],
@@ -102,7 +128,15 @@ export const shashvaProducts: Product[] = [
     description:
       "Fresh Coconut Milk extracted from mature, hand-picked coconuts from Tamil Nadu, India. Thick, creamy, and naturally sweet — perfect taste for every dish.",
     highlights: ["No Artificial Colour", "Up to 12 Months Shelf Life", "Origin: Tamil Nadu"],
-    images: [{ src: `${IMG}/coconut-milk.jpg`, alt: "Fresh coconut milk being poured into a glass bowl", position: "50% 62%" }],
+    images: [
+      {
+        src: "/images/shashva-coconut-milk-pack.jpg",
+        alt: "Shashva Coconut Milk retort pouch on a wooden stand",
+        position: "50% 58%",
+        label: "Brand Packaging",
+      },
+      { src: `${IMG}/coconut-milk.jpg`, alt: "Fresh coconut milk being poured into a glass bowl", position: "50% 62%", label: "Raw Product" },
+    ],
     whyChoose: ["Natural & Fresh, No Artificial Colour", "Thick Creamy Texture", "Rich Coconut Aroma", "Hygienically Packed"],
     variants: [
       { name: "Coconut Cream", local: "Extra Thick", note: "For Sweets & Desserts" },
@@ -112,6 +146,7 @@ export const shashvaProducts: Product[] = [
     specs: [
       { label: "Colour", value: "Natural White" },
       { label: "Packing", value: "Retort Pouch packed / Bulk" },
+      { label: "Pack Sizes", value: "200ml, 500ml, 1Ltr" },
       { label: "Shelf Life", value: "Up to 12 Months" },
       { label: "Origin", value: "Tamil Nadu, India" },
     ],
@@ -129,7 +164,7 @@ export const shashvaProducts: Product[] = [
     images: [{ src: `${IMG}/semi-husked-coconuts.jpg`, alt: "Heap of mature semi-husked coconuts with brown fibre" }],
     specs: [
       { label: "Type", value: "Mature Semi-Husked Coconut" },
-      { label: "Weight", value: "450 gm to 550 gm" },
+      { label: "Weight", value: "500 gm to 550 gm" },
       { label: "Husk", value: "Partially removed, fibre left for protection" },
       { label: "Colour", value: "Brown with light brown fibre" },
       { label: "Shelf Life", value: "30–45 Days from harvest" },
@@ -185,7 +220,7 @@ export const shashvaProducts: Product[] = [
     summary: "Natural, unrefined coconut flower-sap sugar with a Low Glycemic Index (GI 35) and a rich caramel taste.",
     description:
       "Natural Coconut Sugar made from fresh coconut flower sap. A healthy alternative to white sugar with a Low Glycemic Index (GI 35), rich in minerals, and a delicious caramel taste.",
-    highlights: ["Low GI (35)", "12–18 Months Shelf Life", "Origin: India"],
+    highlights: ["Low GI (35)", "6 Months Shelf Life", "Origin: India"],
     images: [{ src: `${IMG}/coconut-sugar.jpg`, alt: "Coconut sugar in a coconut-shell bowl and wooden spoons" }],
     whyChoose: [
       "100% Natural & Unrefined",
@@ -204,7 +239,7 @@ export const shashvaProducts: Product[] = [
       { label: "Colour", value: "Light Brown to Dark Brown" },
       { label: "Moisture", value: "Max 3%" },
       { label: "Packing", value: "25 Kg Bag / 500g / 1 Kg Retail Pack" },
-      { label: "Shelf Life", value: "12–18 Months" },
+      { label: "Shelf Life", value: "6 Months" },
       { label: "Origin", value: "India" },
     ],
     uses: ["Tea", "Coffee", "Sweets", "Payasam", "Bakery", "Chocolates", "Health Foods"],
@@ -357,49 +392,33 @@ export const shashvaProducts: Product[] = [
       { label: "Origin", value: "Tamil Nadu / Andhra Style, India" },
     ],
   }),
+
+  // ───────────────────────── Green Superfood ─────────────────────────
   define({
-    slug: "fresh-chutneys",
-    name: "Fresh Chutneys",
-    category: "Pickles & Chutneys",
-    art: "jar",
-    summary: "Daily-made South Indian chutneys from 100% fresh leaves — no artificial colour or preservatives, ready to eat.",
+    slug: "moringa-powder",
+    name: "Moringa Powder",
+    category: "Green Superfood",
+    art: "flakes",
+    summary: "100% pure, shade-dried Moringa oleifera leaf powder — a nutrient-rich green superfood with no chemicals or additives.",
     description:
-      "Daily-made traditional South Indian chutneys prepared from 100% fresh leaves with no artificial colour or preservatives. Ready to eat — just open and serve.",
-    highlights: ["No Preservatives", "Ready To Eat", "Keep Refrigerated"],
+      "Nature's finest green superfood made from 100% pure Moringa oleifera leaves. Rich in iron, plant protein, and essential nutrients, it naturally supports immunity, women's wellness, boosts energy, and helps reduce fatigue.",
+    highlights: ["100% Natural", "Chemical Free", "Origin: India"],
     images: [
-      { src: `${IMG}/chutney-gongura.jpg`, alt: "Gongura chutney in a white bowl with fresh gongura leaves" },
-      { src: `${IMG}/chutney-mint.jpg`, alt: "Green mint and coriander chutney in a steel bowl", position: "50% 45%" },
-    ],
-    whyChoose: [
-      "100% Fresh Leaves — Daily Made",
-      "No Artificial Colour, No Preservatives",
-      "Traditional Homemade Recipe",
-      "Hygienically Packed",
-      "Ready To Eat — Just Open & Serve",
-    ],
-    variants: [
-      {
-        name: "Gongura Chutney",
-        local: "Pulicha Keerai / Gongura Pachadi",
-        note: "Spicy / With Garlic — Andhra special; sour, spicy & tasty with hot rice, idli, dosa",
-      },
-      {
-        name: "Kothamalli Chutney",
-        local: "Coriander Chutney",
-        note: "Green / With Coconut — fresh coriander, green chilli, ginger, lemon & coconut; great for idli, dosa, sandwich, rice",
-      },
-      {
-        name: "Pudina Chutney",
-        local: "Mint Chutney",
-        note: "Green / Spicy — fresh mint, coriander, green chilli, ginger & lemon; cooling, aids digestion; great for idli, dosa, biryani, chaat",
-      },
+      { src: "/images/moringa-powder-raw.png", alt: "Fresh moringa leaves beside a wooden bowl of vibrant green moringa powder", fit: "cover" },
+      { src: `${IMG}/moringa-pack-front.jpg`, alt: "Shashva Moringa Powder pack — front", fit: "contain" },
+      { src: `${IMG}/moringa-pack-label.jpg`, alt: "Shashva Moringa Powder pack — ingredients and nutrition label", fit: "contain" },
     ],
     specs: [
-      { label: "Packing", value: "200g / 250g / 500g / 1 Kg Jar / Bulk" },
-      { label: "Shelf Life", value: "Fresh — 7 Days | Frozen — 1 Month" },
-      { label: "Storage", value: "Keep Refrigerated" },
-      { label: "Origin", value: "Tamil Nadu / Andhra Style, India" },
+      { label: "Ingredients", value: "100% Pure Moringa Leaf Powder (Moringa oleifera)" },
+      { label: "Colour", value: "Vibrant Natural Green" },
+      { label: "Key Benefits", value: "Rich in Iron & Nutrients, Boosts Energy, Supports Immunity & Women's Wellness" },
+      { label: "Nutrition (Per 5g Serving)", value: "Energy: 18 kcal | Protein: 1.4g | Carbs: 1.9g | Total Fat: 0.3g | Cholesterol: 0mg" },
+      { label: "Usage Instructions", value: "Mix 1–2 teaspoons with water, juice, or smoothies; can also be added to soups, curries & baked foods" },
+      { label: "Storage", value: "Store in a cool, dry place away from moisture and direct sunlight. Use a dry spoon only." },
+      { label: "FSSAI Reg No", value: "22426522000336" },
+      { label: "Origin", value: "Tamil Nadu, India" },
     ],
+    uses: ["Smoothies", "Juices", "Tea", "Soups", "Curries", "Health Drinks", "Protein Shakes", "Baked Foods"],
   }),
 ];
 

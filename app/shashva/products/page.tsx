@@ -6,7 +6,7 @@ import ProductGrid from "./ProductGrid";
 export const metadata: Metadata = {
   title: "Our Products — Shashva Food Exports",
   description:
-    "Export-ready desiccated coconut, coconut milk, semi-husked coconuts, virgin coconut oil, coconut sugar, millets, gooseberry, fresh vegetables, traditional pickles and fresh chutneys — farm-direct from Tamil Nadu & India.",
+    "Export-ready desiccated coconut, coconut milk, semi-husked coconuts, virgin coconut oil, coconut sugar, millets, gooseberry, fresh vegetables, traditional pickles and moringa powder — farm-direct from Tamil Nadu & India.",
 };
 
 export default function Products() {
