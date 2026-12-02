@@ -101,10 +101,16 @@ export const shashvaProducts: Product[] = [
       },
       {
         src: "/images/desiccated-coconut-raw.jpg",
-        alt: "Snow-white desiccated coconut with a wooden scoop",
+        alt: "Fresh coconut half and whole coconut with a heap of grated desiccated coconut",
         position: "50% 45%",
         label: "Raw Product",
         polish: true,
+      },
+      {
+        src: `${IMG}/desiccated-coconut-test-report.png`,
+        alt: "Desiccated coconut laboratory test report — Chennai Mettax Lab (NABL accredited)",
+        label: "Test Report",
+        fit: "contain",
       },
     ],
     specs: [
@@ -187,8 +193,8 @@ export const shashvaProducts: Product[] = [
     images: [
       {
         src: `${IMG}/virgin-coconut-oil.jpg`,
-        alt: "Cold-pressed virgin coconut oil bottle beside a halved coconut",
-        position: "50% 64%",
+        alt: "Shashva cold-pressed virgin coconut oil bottle beside a halved coconut and a bowl of oil",
+        position: "50% 55%",
       },
     ],
     whyChoose: [

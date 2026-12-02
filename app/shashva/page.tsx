@@ -5,6 +5,7 @@ import { ArrowRight, BadgeCheck, PackageCheck, Sprout, Ship } from "lucide-react
 import Reveal from "@/components/Reveal";
 import ProductMedia from "@/components/ProductMedia";
 import WorldMap from "@/components/WorldMap";
+import ShashvaLineup from "@/components/ShashvaLineup";
 import { SectionTitle, CtaBand } from "@/components/ui";
 import { products, productCategories } from "@/content/products";
 
@@ -205,31 +206,7 @@ export default function Shashva() {
       </section>
 
       {/* Products teaser */}
-      <section className="container-x py-12 md:py-16">
-        <SectionTitle
-          theme="sh"
-          eyebrow="Our product range"
-          title={`${products.length} export products across 4 categories`}
-          text="Coconut products, millets, fresh produce, pickles and moringa powder — each with full export specifications."
-        />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {categoryPreviews.map((c, i) => (
-            <Reveal key={c.name} delay={(i % 4) * 80}>
-              <Link href="/shashva/products/" className="group flex h-full flex-col overflow-hidden rounded-2xl border border-sh-100 bg-white transition hover:-translate-y-1 hover:shadow-xl">
-                <ProductMedia product={c.cover} frame="aspect-[4/3]" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
-                <div className="flex flex-1 flex-col p-5">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-sh-600">{c.items.length} {c.items.length === 1 ? "product" : "products"}</div>
-                  <h3 className="mt-1 text-lg font-bold text-sh-900 group-hover:text-sh-600">{c.name}</h3>
-                  <p className="mt-2 flex-1 text-sm text-gray-600">{c.items.map((p) => p.name.replace(/ \(.*\)$/, "")).join(" · ")}</p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-sh-600">
-                    View products <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
-                  </span>
-                </div>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+      <ShashvaLineup />
 
       {/* Markets */}
       <section className="bg-gradient-to-br from-sh-900 to-sh-700 py-12 md:py-16 text-white">

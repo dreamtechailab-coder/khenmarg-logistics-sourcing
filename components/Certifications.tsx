@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
+import { BadgeCheck, ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
 import Reveal from "./Reveal";
 
 export type Certificate = {
@@ -37,54 +37,40 @@ export default function Certifications({ items }: { items: Certificate[] }) {
             delay={i * 90}
             className="w-[85%] shrink-0 snap-start md:w-auto"
           >
-            <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-sh-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+            <article className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-emerald-900/10 bg-white shadow-[0_2px_14px_rgba(22,62,38,0.08)]">
+              <div aria-hidden className="h-1 w-full shrink-0 bg-gradient-to-r from-[#1E5631] via-[#1E5631] to-[#7A9A5B]" />
               <button
                 ref={(el) => {
                   triggerRefs.current[i] = el;
                 }}
                 type="button"
                 onClick={() => setOpen(i)}
-                className="relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden border-b border-sh-100 bg-white focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-sh-600"
+                className="relative block aspect-[4/4.2] w-full cursor-zoom-in overflow-hidden bg-[#F4F8F5] p-4 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-sh-600"
                 aria-label={`View ${c.title} full size`}
               >
-                <Image
-                  src={c.src}
-                  alt={c.alt}
-                  width={c.width}
-                  height={c.height}
-                  loading="lazy"
-                  sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 85vw"
-                  className="absolute inset-0 h-full w-full object-contain p-4"
-                />
-                <span className="absolute bottom-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-sh-900/80 text-white opacity-90 transition group-hover:opacity-100">
+                <span className="relative block h-full w-full overflow-hidden rounded-lg border border-emerald-900/10 bg-white shadow-sm">
+                  <Image
+                    src={c.src}
+                    alt={c.alt}
+                    width={c.width}
+                    height={c.height}
+                    loading="lazy"
+                    quality={90}
+                    sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 85vw"
+                    className="absolute inset-0 h-full w-full bg-white object-contain p-2"
+                  />
+                </span>
+                <span className="absolute left-6 top-6 inline-flex items-center gap-1 rounded-full border border-[#C5A059]/40 bg-[#EBF3EE]/95 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#1E5631] shadow-sm backdrop-blur-sm">
+                  <BadgeCheck size={12} className="text-[#C5A059]" aria-hidden />
+                  Certified
+                </span>
+                <span className="absolute bottom-6 right-6 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#1E5631] text-white shadow-md ring-2 ring-white">
                   <ZoomIn size={16} aria-hidden />
                 </span>
               </button>
-              <div className="flex flex-1 flex-col p-5">
-                <h3 className="font-semibold text-sh-900">{c.title}</h3>
-                <p className="mt-1 text-xs text-gray-500">{c.issuer}</p>
-                <dl className="mt-3 space-y-1 text-sm text-gray-700">
-                  <div>
-                    <dt className="sr-only">Number</dt>
-                    <dd className="font-medium break-words">{c.number}</dd>
-                  </div>
-                  <div>
-                    <dt className="sr-only">Validity</dt>
-                    <dd className="text-gray-600">{c.validity}</dd>
-                  </div>
-                </dl>
-                <div className="mt-auto pt-4">
-                  <a
-                    href={c.verifyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-sh-600 hover:text-sh-700 hover:underline"
-                    aria-label={`Verify ${c.title} on ${new URL(c.verifyUrl).hostname} (opens in a new tab)`}
-                  >
-                    Verify <span aria-hidden>↗</span>
-                  </a>
-                  {c.verifyHint && <span className="ml-2 text-xs text-gray-500">{c.verifyHint}</span>}
-                </div>
+              <div className="border-t border-emerald-900/10 bg-gradient-to-b from-white to-[#F8FAF8] px-5 py-4">
+                <h3 className="font-semibold leading-snug tracking-tight text-[#163E26]">{c.title}</h3>
+                <p className="mt-1 text-sm leading-snug text-slate-600">{c.issuer}</p>
               </div>
             </article>
           </Reveal>

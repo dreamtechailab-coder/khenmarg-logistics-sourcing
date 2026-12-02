@@ -221,11 +221,11 @@ function ProductModal({ p, shown, onClose }: { p: Product; shown: boolean; onClo
                 alt={im.alt}
                 fill
                 sizes="(min-width: 1024px) 42vw, 100vw"
-                quality={im.polish ? 100 : 90}
+                quality={im.polish || im.fit === "contain" ? 100 : 90}
                 style={im.position ? { objectPosition: im.position } : undefined}
-                className={`object-cover object-center transition-opacity duration-300 motion-reduce:transition-none ${
-                  im.polish ? "contrast-[1.03] saturate-[1.04]" : ""
-                } ${i === img ? "opacity-100" : "opacity-0"}`}
+                className={`transition-opacity duration-300 motion-reduce:transition-none ${
+                  im.fit === "contain" ? "bg-white object-contain object-center p-3" : "object-cover object-center"
+                } ${im.polish ? "contrast-[1.03] saturate-[1.04]" : ""} ${i === img ? "opacity-100" : "opacity-0"}`}
                 priority={i === 0}
                 aria-hidden={i !== img}
               />
@@ -239,7 +239,7 @@ function ProductModal({ p, shown, onClose }: { p: Product; shown: boolean; onClo
           )}
           <div className="space-y-4 p-5">
             {tabbed && (
-              <div className="flex gap-2" role="tablist" aria-label="Product photos">
+              <div className="flex flex-wrap gap-2" role="tablist" aria-label="Product photos">
                 {p.images.map((im, i) => (
                   <button
                     key={im.src}
